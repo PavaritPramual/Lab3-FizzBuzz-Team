@@ -17,12 +17,12 @@
 ## เริ่มงานบน branch ของตัวเอง
 
 1. ตอบรับคำเชิญ Collaborator บน GitHub และ clone repo ทีม
-2. ใน PowerShell ที่โฟลเดอร์ repo ให้รันชุดนี้แล้วพิมพ์ชื่อ branch ของตัวเอง จากนั้นตรวจว่า branch ตรงกับตาราง
+2. ทุกคนสร้าง branch ของตัวเองจาก main ล่าสุดหลัง clone ใน PowerShell ที่โฟลเดอร์ repo ให้รันชุดนี้ พิมพ์ชื่อ branch ตามตาราง แล้วตรวจชื่อ branch ก่อนเริ่มแก้ไฟล์
 
    ```powershell
    $branch = Read-Host 'ชื่อ branch ของคุณ'
    git fetch origin
-   git switch $branch
+   git switch --no-track -c $branch origin/main
    git branch --show-current
    ```
 
