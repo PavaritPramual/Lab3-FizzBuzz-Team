@@ -5,6 +5,6 @@ public final class FizzBuzz {
     }
 
     public static String format(int number) {
-        return "";
+        return String.valueOf(number);
     }
 }
