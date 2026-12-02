@@ -10,7 +10,8 @@ class FizzBuzzTest {
     @ParameterizedTest
     @CsvSource({
         "1, 1",
-        "3, Fizz"
+        "3, Fizz",
+        "5, Buzz"
     })
     void formatsNumber(int number, String expected) {
         String actual = FizzBuzz.format(number);
