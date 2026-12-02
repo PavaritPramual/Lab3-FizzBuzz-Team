@@ -8,6 +8,9 @@ public final class FizzBuzz {
         if (FizzRule.matches(number)){
             return "Fizz";
         }
+        if (BuzzRule.matches(number)){
+            return "Buzz";
+        }
         return String.valueOf(number);
     }
 }
