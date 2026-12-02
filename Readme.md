@@ -19,4 +19,10 @@ Maven ใช้ JUnit 5 ตามที่กำหนดไว้ใน `pom.xm
 mvn -f Project/pom.xml test
 ```
 
+## Git workflow ของทีม
+
+ทีมใช้แนวคิดแยก branch จากภาพ GitFlow ตามขอบเขตของ Lab 3.3 โดยมี `main` เป็น branch รวมงาน สมาชิกสร้าง branch ของตัวเองจาก `main` และเปิด Pull Request เข้า `main` โดยตรง สำหรับงาน Lab นี้จึงไม่ต้องมี branch `develop`, `release` หรือ `hotfix`
+
+PR กฎ Fizz และ Buzz เปิดและ merge ได้ตามลำดับที่งานพร้อม เมื่อทั้งสองกฎอยู่บน `main` แล้ว ผู้รับผิดชอบ FizzBuzz จะนำ `main` ล่าสุดเข้า branch ของตัวเอง เชื่อมกฎ ทดสอบโปรแกรมรวม แล้วเปิด PR เป็นคนสุดท้าย ทีมใช้ merge commit เพื่อเก็บประวัติ TDD ของแต่ละคน
+
 ดูหน้าที่และลำดับการรวมงานใน [TeamWorkflow.md](AboutMyTeam/TeamWorkflow.md)
