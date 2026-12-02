@@ -5,12 +5,18 @@ public final class FizzBuzz {
     }
 
     public static String format(int number) {
+        if (FizzRule.matches(number) && BuzzRule.matches(number)){
+            return "FizzBuzz";
+        }
+
         if (FizzRule.matches(number)){
             return "Fizz";
         }
+
         if (BuzzRule.matches(number)){
             return "Buzz";
         }
+
         return String.valueOf(number);
     }
 }
