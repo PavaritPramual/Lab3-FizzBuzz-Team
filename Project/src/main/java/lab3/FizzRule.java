@@ -5,6 +5,6 @@ final class FizzRule {
     }
 
     static boolean matches(int number) {
-        return false;
+        return number % 3 == 0;
     }
 }
