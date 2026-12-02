@@ -11,7 +11,8 @@ class FizzBuzzTest {
     @CsvSource({
         "1, 1",
         "3, Fizz",
-        "5, Buzz"
+        "5, Buzz",
+        "15, FizzBuzz"
     })
     void formatsNumber(int number, String expected) {
         String actual = FizzBuzz.format(number);
