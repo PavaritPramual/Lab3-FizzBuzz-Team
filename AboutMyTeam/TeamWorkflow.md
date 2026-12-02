@@ -1,16 +1,56 @@
-# Team Workflow
+# วิธีทำงานกลุ่ม Lab 3.3 — FizzBuzz
 
-| รหัสนักศึกษา | สมาชิก | Branch | หน้าที่ |
+## ใครแก้ไฟล์ไหน
+
+โค้ดอยู่ใน `Project/src/main/java/lab3/` และ tests อยู่ใน `Project/src/test/java/lab3/` ทุกคลาสใช้ package `lab3`
+
+| รหัสนักศึกษา | สมาชิก | Branch | งานที่ต้องส่งใน PR |
 | --- | --- | --- | --- |
-| 673380273-9 | ธีรเมธ สายคำ | `Theeramet_2739` | เขียนกรณี FizzBuzz และเลขทั่วไป รวมกฎ Fizz กับ Buzz ทดสอบการรวม และพิมพ์ผล 1–100 |
-| 673380278-9 | ปวริศช์ ประมวล | `Pavarit_2789` | เขียนกฎ Fizz และ JUnit tests ของกฎนี้ |
-| 673380293-3 | นายศิระพัทธ์ วงศ์วิวัฒน์เสรี | `Siraphat_2933` | เขียนกฎ Buzz และ JUnit tests ของกฎนี้ |
+| 673380278-9 | ปวริศช์ ประมวล | `Pavarit_2789` | `FizzRule.java` และ `FizzRuleTest.java` ให้ `FizzRule.matches(int)` คืน `true` เมื่อหาร 3 ลงตัว ตัวอย่าง `3, 6, 15` และคืน `false` สำหรับ `1, 5, 100` |
+| 673380293-3 | นายศิระพัทธ์ วงศ์วิวัฒน์เสรี | `Siraphat_2933` | `BuzzRule.java` และ `BuzzRuleTest.java` ให้ `BuzzRule.matches(int)` คืน `true` เมื่อหาร 5 ลงตัว ตัวอย่าง `5, 10, 15` และคืน `false` สำหรับ `1, 3, 99` |
+| 673380273-9 | ธีรเมธ สายคำ | `Theeramet_2739` | `FizzBuzz.java` และ `FizzBuzzTest.java` ให้ `FizzBuzz.format(int)` ใช้กฎสองตัวเพื่อคืน `"FizzBuzz"`, `"Fizz"`, `"Buzz"` หรือเลขเดิม และให้ `main` พิมพ์ผล 1–100 ทีละบรรทัด ทดสอบอย่างน้อย `1, 3, 5, 15` และตรวจผลที่พิมพ์ครบ 100 บรรทัด |
 
-## วิธีทำงาน
+ทุกคนคัดลอกข้อมูลจาก `Startfile.txt` ของ Lab 3.1 มาใส่ใน `AboutMyTeam/<ชื่อ branch>/About_Author.md` ของตัวเอง แล้วส่งไฟล์นี้พร้อมโค้ดและ tests
 
-1. เจ้าของ repo เพิ่มสมาชิกทั้งหมดเป็น collaborators แล้วแต่ละคน clone repo และสลับไป branch ของตัวเอง
-2. สมาชิกคัดลอกข้อมูลจาก `Startfile.txt` ของกิจกรรม 3.1 มาไว้ใน `AboutMyTeam/<ชื่อ branch>/About_Author.md` เพื่อให้ไฟล์ชื่อเดียวกันของแต่ละคนอยู่ร่วมกันได้
-3. เก็บทั้งโค้ดและ tests ไว้ใน `Project/` เขียน test ให้ fail ก่อน แล้วเพิ่มโค้ดให้ผ่าน จากนั้นปรับโค้ดและรัน tests ซ้ำด้วย `mvn -f Project/pom.xml test` จากโฟลเดอร์ repo
-4. ให้ `FizzRule.matches(int)` และ `BuzzRule.matches(int)` คืน `boolean` โดยตรวจว่าหาร 3 หรือ 5 ลงตัวตามลำดับ ทั้งสองคลาสอยู่ใน package `lab3`
-5. แต่ละคน commit และ push งานบน branch ของตัวเอง รวม Fizz กับ Buzz เข้า `main` ก่อน จากนั้นให้ผู้รับผิดชอบงานรวมดึง `main` เข้า branch ของตัวเอง แล้วเขียนและทดสอบเมธอด `FizzBuzz.format(int)` กับโปรแกรมที่พิมพ์ผล 1–100
-6. เมื่อ tests ผ่านจึงรวมงานเข้า `main` หากเกิด conflict ให้สมาชิกที่เกี่ยวข้องช่วยกันแก้และรัน tests อีกครั้ง
+**ปวริศช์ดูแล `Project/pom.xml` และ `AboutMyTeam/TeamWorkflow.md` คนเดียว** ถ้าต้องแก้ Maven หรือเอกสาร ให้แจ้งปวริศช์พร้อมรายละเอียดหรือ error สมาชิกแต่ละคนทำเฉพาะไฟล์ของตัวเองตามตาราง
+
+## เริ่มงานบน branch ของตัวเอง
+
+1. ตอบรับคำเชิญ Collaborator บน GitHub และ clone repo ทีม
+2. ใน PowerShell ที่โฟลเดอร์ repo ให้รันชุดนี้แล้วพิมพ์ชื่อ branch ของตัวเอง จากนั้นตรวจว่า branch ตรงกับตาราง
+
+   ```powershell
+   $branch = Read-Host 'ชื่อ branch ของคุณ'
+   git fetch origin
+   git switch $branch
+   git branch --show-current
+   ```
+
+3. ใช้ JDK 21 กับ Maven ทีมตั้ง JUnit ไว้ใน `Project/pom.xml` แล้ว ตรวจว่า Maven ใช้ Java 21 ด้วย `mvn -v` แล้วรัน tests จากโฟลเดอร์หลักของ repo
+
+   ```powershell
+   mvn -f Project/pom.xml test
+   ```
+
+4. ทำ TDD โดยเขียน test แล้วรันให้เห็นว่าล้มเพราะกฎยังไม่ทำงาน จากนั้นเพิ่มโค้ดให้ผ่านและรันซ้ำ เก็บ commits ของช่วงเขียน test และช่วงแก้ให้ผ่านไว้ในประวัติ
+
+## เปิด Pull Request (PR)
+
+1. รัน tests ให้ผ่านทั้งหมดและใช้ `git status --short` ตรวจไฟล์ ก่อน commit ให้ stage เฉพาะไฟล์ตามหน้าที่และ `About_Author.md` ของตัวเอง จากนั้นรัน `git push -u origin HEAD` ขณะที่อยู่บน branch ตัวเอง
+2. เปิด repo ทีมบน GitHub ไปที่ **Pull requests → New pull request** เลือก **base = `main`** และ **compare = branch ของตัวเอง**
+3. เปิด **Files changed** เพื่อตรวจว่ามีเฉพาะไฟล์ในขอบเขตของคุณ ตั้งชื่อ PR เช่น `Add Fizz rule`, `Add Buzz rule` หรือ `Integrate FizzBuzz and print 1–100` เขียนสั้น ๆ ว่าเพิ่มอะไร ทดสอบอะไร และ `mvn -f Project/pom.xml test` ได้ผลอย่างไร แล้วกด **Create pull request**
+4. ส่งลิงก์ PR ให้ปวริศช์ตรวจ ถ้าต้องแก้ ให้ commit และ push เพิ่มบน branch เดิม GitHub จะอัปเดต PR เดิมให้
+
+## ลำดับ merge
+
+1. ปวริศช์ตรวจ PR **Fizz** และ **Buzz** แล้วรวมเข้า `main` ทีละ PR โดยใช้ **Create a merge commit** เพื่อเก็บประวัติ TDD
+2. ระหว่างรอ ธีรเมธเตรียม `About_Author.md` และรายการกรณีทดสอบได้ เมื่อ Fizz และ Buzz อยู่บน `main` ครบแล้ว ให้เอา `main` ล่าสุดเข้า branch ตัวเอง ก่อนเชื่อมกฎและรัน tests
+
+   ```powershell
+   git switch Theeramet_2739
+   git fetch origin
+   git merge origin/main
+   ```
+
+3. ธีรเมธเปิด PR **FizzBuzz** หลัง tests ผ่าน ปวริศช์ตรวจและ merge เป็น PR สุดท้าย จากนั้นทีมรัน tests บน `main` และตรวจผลที่พิมพ์ตั้งแต่ 1 ถึง 100
+4. ถ้า Git แจ้ง conflict ให้เจ้าของ branch แจ้งปวริศช์และช่วยกันแก้ไฟล์ที่ชน จากนั้นรัน tests ใหม่ก่อน push
