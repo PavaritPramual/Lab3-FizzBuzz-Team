@@ -8,7 +8,7 @@
 | --- | --- | --- | --- |
 | 673380278-9 | ปวริศช์ ประมวล | `Pavarit_2789` | `FizzRule.java` และ `FizzRuleTest.java` ให้ `FizzRule.matches(int)` คืน `true` เมื่อหาร 3 ลงตัว ตัวอย่าง `3, 6, 15` และคืน `false` สำหรับ `1, 5, 100` |
 | 673380293-3 | นายศิระพัทธ์ วงศ์วิวัฒน์เสรี | `Sirapat_2933` | `BuzzRule.java` และ `BuzzRuleTest.java` ให้ `BuzzRule.matches(int)` คืน `true` เมื่อหาร 5 ลงตัว ตัวอย่าง `5, 10, 15` และคืน `false` สำหรับ `1, 3, 99` |
-| 673380273-9 | ธีรเมธ สายคำ | `Theeramet_2739` | `FizzBuzz.java` และ `FizzBuzzTest.java` ให้ `FizzBuzz.format(int)` ใช้กฎสองตัวเพื่อคืน `"FizzBuzz"`, `"Fizz"`, `"Buzz"` หรือเลขเดิม และให้ `main` พิมพ์ผล 1–100 ทีละบรรทัด ทดสอบอย่างน้อย `1, 3, 5, 15` และตรวจผลที่พิมพ์ครบ 100 บรรทัด |
+| 673380273-9 | ธีรเมธ สายคำ | `Teeramet_2739` | `FizzBuzz.java` และ `FizzBuzzTest.java` ให้ `FizzBuzz.format(int)` ใช้กฎสองตัวเพื่อคืน `"FizzBuzz"`, `"Fizz"`, `"Buzz"` หรือเลขเดิม และให้ `main` พิมพ์ผล 1–100 ทีละบรรทัด ทดสอบอย่างน้อย `1, 3, 5, 15` และตรวจผลที่พิมพ์ครบ 100 บรรทัด |
 
 ทุกคนคัดลอกข้อมูลจาก `Startfile.txt` ของ Lab 3.1 มาใส่ใน `AboutMyTeam/<ชื่อ branch>/About_Author.md` ของตัวเอง แล้วส่งไฟล์นี้พร้อมโค้ดและ tests
 
@@ -47,7 +47,7 @@
 2. ระหว่างรอ ธีรเมธเตรียม `About_Author.md` และรายการกรณีทดสอบได้ เมื่อ Fizz และ Buzz อยู่บน `main` ครบแล้ว ให้เอา `main` ล่าสุดเข้า branch ตัวเอง ก่อนเชื่อมกฎและรัน tests
 
    ```powershell
-   git switch Theeramet_2739
+   git switch Teeramet_2739
    git fetch origin
    git merge origin/main
    ```
